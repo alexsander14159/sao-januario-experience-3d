@@ -60,7 +60,7 @@ O Vite separa a cena 3D em um módulo carregado sob demanda. A renderização s�
 
 ## Referências e autoria
 
-O conceito de simulação 3D de ingressos foi inspirado na [publicação de Cleber Gressoni sobre La Bombonera](https://lnkd.in/p/dhSwCPPS). Esta implementação tem identidade, modelagem e código próprios, voltados a São Januário.
+Esta implementação tem identidade, modelagem e código próprios, voltados a São Januário.
 
 - [ge · São Januário 90 anos](https://app.globoesporte.globo.com/futebol/times/vasco/sao-januario-90-anos/) — inauguração, mobilização dos torcedores, iluminação e fachada neocolonial.
 - [NSC Total · acervo fotográfico e planta original](https://www.nsctotal.com.br/esportes/fotos-antigas-mostram-como-foi-a-construcao-de-um-dos-estadios-mais-historicos-do-brasil) — evolução das arquibancadas e da curva.
