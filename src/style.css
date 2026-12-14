@@ -537,3 +537,8 @@ select {
 .seat-note { font-size:8px; letter-spacing:.1px; line-height:1.4; margin-top:3px; }
 @media(max-width:800px){ .seat-picker { top:8px; left:10px; width:min(295px,calc(100% - 20px)); padding:8px; } .seat-map-viewport { max-height:126px; } .split .seat-picker { width:min(270px,calc(100% - 20px)); } .split .seat-map-viewport { max-height:75px; } .split .seat-note { display:none; } }
 @media print { .seat-picker { display:none !important; } }
+
+/* Exibe o brasão fornecido, com recorte apenas visual da margem branca externa. */
+.vasco-crest { width:43px; height:63px; object-fit:contain; flex:none; clip-path:polygon(23% 10%,35% 7%,50% 7%,65% 7%,77% 11%,75% 20%,75% 23%,78% 26%,84% 27%,92% 27%,98% 26%,98% 40%,96% 53%,91% 64%,84% 73%,75% 81%,64% 87%,50% 93%,36% 87%,25% 81%,16% 73%,9% 63%,5% 51%,2% 38%,2% 26%,11% 28%,19% 27%,23% 25%,26% 21%,25% 16%); }
+.teams .vasco-crest { width:43px; height:58px; }
+@media(max-width:800px){ .brand .vasco-crest { width:34px; height:48px; } .teams .vasco-crest { width:31px; height:43px; } }

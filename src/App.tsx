@@ -44,34 +44,14 @@ class Boundary extends Component<{ children: ReactNode; fail: () => void }> {
     return this.state.broken ? null : this.props.children;
   }
 }
-function Cross() {
-  return (
-    <svg width="40" viewBox="0 0 40 40" aria-hidden>
-      <path
-        fill="#dc1433"
-        d="M10 1h20l-4 13 13-4v20l-13-4 4 13H10l4-13-13 4V10l13 4z"
-      />
-      <path stroke="white" strokeWidth="3" d="M20 7v26M7 20h26" />
-    </svg>
-  );
+// Usa a imagem original do brasão fornecida pelo autor do projeto.
+function VascoCrest() {
+  return <img className="vasco-crest" src="/vasco-crest.webp" alt="Brasão do Vasco da Gama" />;
 }
 function Teams() {
   return (
     <div className="teams flex">
-      <svg width="43" viewBox="0 0 44 50">
-        <path
-          d="M3 4L21 1l20 3v24Q39 41 22 48 5 41 3 28Z"
-          stroke="white"
-          strokeWidth="2"
-          fill="black"
-        />
-        <path fill="white" d="M4 34L34 4l6 1v8L11 41Z" />
-        <path
-          fill="#ce1126"
-          d="M10 8h9l-2 5 5-2v9l-5-2 2 5h-9l2-5-5 2v-9l5 2z"
-        />
-        <path fill="white" d="M22 34h13l-5 5h-6zm3-2 6-7v7z" />
-      </svg>
+      <VascoCrest />
       <svg width="42" viewBox="0 0 44 50">
         <path
           d="M2 6Q12 8 22 1Q32 8 42 6V23Q42 39 22 48Q2 39 2 23Z"
@@ -148,7 +128,7 @@ export default function App() {
     <main className={night ? "night" : ""}>
       <header className="flex items-center justify-between">
         <button className="brand flex items-center" onClick={() => change()}>
-          <Cross />
+          <VascoCrest />
           <div>
             SÃO JANUÁRIO<small>EXPERIENCE 3D</small>
           </div>
