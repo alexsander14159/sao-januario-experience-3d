@@ -24,6 +24,8 @@ import {
   MapPin,
 } from "lucide-react";
 import { date, match, sectors, historyPoints, source } from "./data";
+import { getLocation, locationLabel, type SeatChoice } from "./locations";
+import { SeatPicker } from "./SeatPicker";
 import "@fontsource-variable/manrope";
 import "@fontsource/barlow-condensed/700.css";
 import "./style.css";
@@ -104,7 +106,12 @@ export default function App() {
     [qty, setQty] = useState(1),
     [code, setCode] = useState(""),
     [action, setAction] = useState({ kind: "reset" }),
-    [full, setFull] = useState(false);
+    [full, setFull] = useState(false),
+    [choices, setChoices] = useState<Record<number, SeatChoice>>({});
+  // As duas perspectivas podem ser selecionadas independentemente por setor.
+  function choose(id: number, choice: SeatChoice) {
+    setChoices(previous => ({ ...previous, [id]: choice }));
+  }
   const compare = mode === "compare",
     seat = view >= 0,
     s = sectors[view],
@@ -118,13 +125,13 @@ export default function App() {
     setQty(1);
   }
   // Marcadores têm funções diferentes nos modos de história e ingressos.
-  function pick(id: number) {
+  function pick(id: number, choice?: SeatChoice) {
     if (mode === "history") {
       setPoint(id);
       setPanel("article");
     } else {
+      if (choice) choose(id, choice);
       change("map", id);
-      if (!web) setPanel("buy");
     }
   }
   // Inicia apenas uma compra demonstrativa, sem pagamento ou reserva reais.
@@ -202,6 +209,7 @@ export default function App() {
                       night,
                       mode,
                       view: id,
+                      location: id >= 0 ? getLocation(id, choices[id]) : undefined,
                       select: pick,
                       action,
                       compare,
@@ -212,7 +220,7 @@ export default function App() {
             ) : (
               <div className="fallback">
                 3D indisponível neste dispositivo.
-                {!compare && (
+                {!compare && !seat && (
                   <>
                     {(mode === "history" ? historyPoints : sectors).map(
                       (p, j) => (
@@ -225,6 +233,7 @@ export default function App() {
                 )}
               </div>
             )}
+            {id >= 0 && <SeatPicker sector={id} choice={choices[id]} onChange={choice => choose(id, choice)} suffix={compare ? " — setor " + (i + 1) : ""} />}
             {compare && (
               <div className="compare bar">
                 <select
@@ -310,6 +319,7 @@ export default function App() {
               <div>
                 <small>VISÃO DO SETOR</small>
                 <strong>{s.name}</strong>
+                <small>{locationLabel(getLocation(view, choices[view]))}</small>
               </div>
               <b>R$ {s.price}</b>
             </>
@@ -390,7 +400,7 @@ export default function App() {
                 </p>
                 <div className="row">
                   <MapPin />
-                  {s.name}
+                  <div>{s.name}<small>{locationLabel(getLocation(view, choices[view]))} • posição visual</small></div>
                   <b>R$ {s.price}</b>
                 </div>
                 {panel === "buy" ? (

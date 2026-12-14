@@ -517,3 +517,17 @@ select {
 .stage section {
   overflow: hidden;
 }
+
+/* Seletor de posições dentro de cada setor, sem alterar a área de compra. */
+.seat-picker { position:absolute; z-index:5; top:16px; left:18px; width:min(350px, calc(100% - 36px)); padding:12px; border:1px solid #ffffff26; border-radius:14px; background:#111214f2; box-shadow:0 8px 24px #0005; }
+.seat-picker-title { display:flex; gap:8px; justify-content:space-between; align-items:center; font-size:10px; font-weight:800; letter-spacing:.65px; }
+.seat-picker-title span { color:#ff8798; letter-spacing:0; font-weight:700; font-size:12px; }
+.seat-picker-controls { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:9px 0; }
+.seat-picker-controls label { display:flex; align-items:center; gap:8px; font-size:11px; color:#ccc; font-weight:700; }
+.seat-picker-controls select { min-width:0; flex:1; padding:5px 7px; border:1px solid #ffffff29; border-radius:7px; color:white; }
+.seat-rail { display:flex; overflow:auto; gap:4px; padding:3px 0 7px; scrollbar-color:#666 transparent; }
+.seat-rail button { color:#eee; flex:0 0 29px; height:29px; background:#303136; border:1px solid #ffffff22; border-radius:6px; font-size:10px; }
+.seat-rail button.chosen { color:white; background:#c8102e; border-color:#ff8495; }
+.seat-note { font-size:8px; letter-spacing:.1px; line-height:1.4; margin-top:3px; }
+@media(max-width:800px){ .seat-picker { top:8px; left:10px; width:min(310px,calc(100% - 20px)); padding:8px; } .seat-rail { padding-bottom:4px; } .seat-rail button { height:25px; flex-basis:25px; } .seat-picker-title { font-size:9px; } .seat-picker-title span { font-size:10px; } .seat-picker-controls { margin:5px 0; } .split .seat-picker { width:min(270px,calc(100% - 20px)); } .split .seat-rail,.split .seat-note { display:none; } }
+@media print { .seat-picker { display:none !important; } }

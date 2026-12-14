@@ -5,13 +5,15 @@ import type { OrbitControls as Orbit } from "three-stdlib";
 import * as T from "three";
 import { stadium, lights } from "./model";
 import { sectors, historyPoints } from "./data";
+import { nearestLocation, type Location, type SeatChoice } from "./locations";
 import { paint } from "./textures";
 import { Landmark } from "lucide-react";
 type Props = {
   night: boolean;
   view: number;
   mode: string;
-  select: (i: number) => void;
+  select: (i: number, choice?: SeatChoice) => void;
+  location?: Location;
   action: { kind: string };
   compare?: boolean;
 };
@@ -29,6 +31,7 @@ const glow = paint(128, 128, (c) => {
 function World({
   night,
   view,
+  location,
   mode,
   select,
   action,
@@ -58,7 +61,7 @@ function World({
     previous.current = action;
     // Na arquibancada, o alvo fica a poucos centímetros dos olhos para girar no lugar.
     const eye = seat
-      ? new T.Vector3(...sectors[view].eye)
+      ? new T.Vector3(...(location?.eye ?? sectors[view].eye))
       : new T.Vector3(106, 161, 246).multiplyScalar(
           Math.max(0.806, (size.width < 650 ? 1.06 : 1.29) / aspect),
         );
@@ -95,7 +98,7 @@ function World({
     };
     o.enabled = false;
     invalidate();
-  }, [size.width, aspect, view, action, camera, compare, invalidate, seat]);
+  }, [size.width, aspect, view, location?.row, location?.place, action, camera, compare, invalidate, seat]);
   useFrame((_, dt) => {
     const f = flight.current;
     if (!f) return;
@@ -216,12 +219,14 @@ function World({
         onClick={(e: {
           delta: number;
           object: T.Object3D;
+          point: T.Vector3;
           stopPropagation: () => void;
         }) => {
           // Ignora arrastos e áreas sem setor.
           e.stopPropagation();
           const id = e.object.userData.sector;
-          if (!seat && mode === "map" && e.delta < 5 && id >= 0) select(id);
+          if (!seat && mode === "map" && e.delta < 5 && id >= 0)
+            select(id, nearestLocation(id, e.point));
         }}
       />
     </>
