@@ -49,6 +49,9 @@ try {
   await click("Noite");
   await shot("noite");
   await click("Arquibancada");
+  await page.getByLabel("Fileira", { exact: true }).selectOption("4");
+  await page.getByLabel("Lugar", { exact: true }).selectOption("3");
+  await page.getByText("Fileira 4 · Lugar 3", { exact: true }).first().waitFor();
   await shot("visao");
   await click("Comparar");
   await shot("comparar");
@@ -92,6 +95,10 @@ try {
     await page.reload();
     await page.getByText(/3D indisponível/).waitFor();
     await click("Curva →");
+    await page.getByLabel("Fileira", { exact: true }).selectOption("2");
+    await page.getByLabel("Lugar", { exact: true }).selectOption("2");
+    await click("Escolher ingresso");
+    await page.getByText("Fileira 2 · Lugar 2 • posição visual").waitFor();
     await click("Simular compra • R$ 50");
     await page.getByText(/Sem validade/).waitFor();
   }
