@@ -6,7 +6,7 @@ Explore a Colina Histórica antes da reforma, compare o campo de dois pontos de 
 
 ![Vista aérea interativa](docs/estadio.jpg)
 
-[Assistir à demonstração em MP4](docs/demo.mp4) · [Interface móvel](docs/mobile.jpg) · [Ingresso demonstrativo](docs/ingresso.jpg)
+[🚀 Acessar o projeto ao vivo](https://sao-januario-experience-3d.vercel.app/) · [Interface móvel](docs/mobile.jpg) · [Ingresso demonstrativo](docs/ingresso.jpg)
 
 ## Experiência
 
